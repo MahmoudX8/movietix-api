@@ -6,13 +6,17 @@ const path = require("path");
 const pool = require("./config/dbConfig");
 const app = express();
 const PORT = process.env.PORT;
+
+
 app.use(cors({ origin: ["http://localhost:2000"],credentials: true, optionsSuccessStatus:200 }));
 app.use(cookieParser());
+app.use(express.json());
 
 app.get("/", (req, res) => {
   res.status(200).json({ ok: true, msg: `home route` });
 });
 app.use("/auth", require("./routes/authRoute"));
+app.use("/movies", require("./routes/movieRoute"));
 app.use((req,res)=>{
     if(req.accepts("html")){
         res.status(404).sendFile(path.join(__dirname, "views", "notfound.html"))
