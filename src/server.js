@@ -17,6 +17,7 @@ app.get("/", (req, res) => {
 });
 app.use("/auth", require("./routes/authRoute"));
 app.use("/movies", require("./routes/movieRoute"));
+app.use("/bookings", require("./routes/bookingRoute"));
 app.use((req,res)=>{
     if(req.accepts("html")){
         res.status(404).sendFile(path.join(__dirname, "views", "notfound.html"))
